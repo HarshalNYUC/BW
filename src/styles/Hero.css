@@ -1,0 +1,200 @@
+.hero-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+}
+
+.floating-emojis {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.emoji {
+  position: absolute;
+  font-size: 2.5rem;
+  animation: float 6s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+.emoji:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+.emoji:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+.emoji:nth-child(3) { bottom: 15%; left: 20%; animation-delay: 2s; }
+.emoji:nth-child(4) { top: 30%; right: 25%; animation-delay: 3s; }
+.emoji:nth-child(5) { bottom: 25%; right: 10%; animation-delay: 4s; }
+.emoji:nth-child(6) { top: 40%; left: 15%; animation-delay: 5s; }
+.emoji:nth-child(7) { bottom: 20%; left: 30%; animation-delay: 6s; }
+.emoji:nth-child(8) { top: 15%; right: 30%; animation-delay: 7s; }
+
+.hero-content {
+  text-align: center;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s ease;
+}
+
+.hero-content.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.birthday-title {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.happy {
+  display: block;
+  font-size: 3rem;
+  color: #ff6b6b;
+  text-shadow: 3px 3px 0 #ffeaa7;
+  animation: slideInLeft 1s ease;
+}
+
+.birthday {
+  display: block;
+  font-size: 5rem;
+  color: #ff4757;
+  text-shadow: 4px 4px 0 #ffcccc;
+  animation: slideInRight 1s ease;
+}
+
+.name-title {
+  font-size: 3.5rem;
+  color: #2d3436;
+  margin: 1rem 0;
+  animation: pulse 2s infinite;
+  background: linear-gradient(45deg, #ff6b6b, #ff9f1c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cake-container {
+  display: flex;
+  justify-content: center;
+  margin: 3rem 0;
+}
+
+.cake {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.plate {
+  width: 220px;
+  height: 20px;
+  background: linear-gradient(135deg, #e0e0e0, #b0b0b0);
+  border-radius: 50%;
+  position: absolute;
+  bottom: -10px;
+  left: -10px;
+}
+
+.layer {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  border-radius: 50% 50% 0 0;
+}
+
+.layer-bottom {
+  bottom: 20px;
+  height: 80px;
+  background: linear-gradient(135deg, #d4a5a5, #b5838d);
+}
+
+.layer-middle {
+  bottom: 90px;
+  height: 60px;
+  background: linear-gradient(135deg, #e5989b, #b5838d);
+}
+
+.layer-top {
+  bottom: 140px;
+  height: 40px;
+  background: linear-gradient(135deg, #ffb4a2, #e5989b);
+}
+
+.icing {
+  position: absolute;
+  bottom: 170px;
+  left: 30px;
+  right: 30px;
+  height: 20px;
+  background: linear-gradient(135deg, #fff5e0, #ffe4c4);
+  border-radius: 10px;
+}
+
+.candle {
+  position: absolute;
+  bottom: 190px;
+  left: 90px;
+  width: 20px;
+  height: 50px;
+  background: linear-gradient(135deg, #ffd93d, #ffb347);
+  border-radius: 5px 5px 0 0;
+}
+
+.flame {
+  position: absolute;
+  top: -15px;
+  left: 2px;
+  width: 16px;
+  height: 20px;
+  background: linear-gradient(135deg, #ff9f1c, #ff6b6b);
+  border-radius: 50% 50% 20% 20%;
+  animation: flicker 0.5s infinite alternate;
+}
+
+@keyframes flicker {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.age-message {
+  font-size: 1.5rem;
+  color: #2d3436;
+  margin-top: 2rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50px;
+  backdrop-filter: blur(5px);
+  animation: fadeIn 1.5s ease;
+}

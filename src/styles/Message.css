@@ -1,0 +1,198 @@
+.message-section {
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.message-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 60px 60px 30px 30px;
+  padding: 3rem;
+  max-width: 800px;
+  margin: 2rem auto;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  position: relative;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 1s ease;
+  border: 5px solid #ffd93d;
+  animation: borderGlow 2s infinite alternate;
+}
+
+.message-card.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes borderGlow {
+  from {
+    box-shadow: 0 0 20px #ffd93d;
+  }
+  to {
+    box-shadow: 0 0 40px #ff9f1c;
+  }
+}
+
+.heart-decoration {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3rem;
+  background: white;
+  padding: 0 20px;
+  border-radius: 50%;
+  animation: pulse 1s infinite;
+}
+
+.message-title {
+  font-size: 3rem;
+  color: #ff6b6b;
+  margin-bottom: 2rem;
+  font-family: 'Dancing Script', cursive;
+}
+
+.wishes-text {
+  font-size: 1.4rem;
+  line-height: 1.8;
+  color: #2d3436;
+  margin-bottom: 2rem;
+  font-style: italic;
+  position: relative;
+  padding: 2rem;
+}
+
+.wishes-text::before,
+.wishes-text::after {
+  content: '"';
+  font-size: 4rem;
+  color: #ff6b6b;
+  opacity: 0.3;
+  position: absolute;
+}
+
+.wishes-text::before {
+  top: -10px;
+  left: -10px;
+}
+
+.wishes-text::after {
+  bottom: -30px;
+  right: -10px;
+  transform: rotate(180deg);
+}
+
+.blessings-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin: 3rem 0;
+}
+
+.blessing-item {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+  padding: 1.5rem;
+  border-radius: 50px;
+  color: white;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: transform 0.3s ease;
+  animation: slideInUp 0.5s ease;
+}
+
+.blessing-item:hover {
+  transform: translateY(-5px);
+}
+
+.blessing-emoji {
+  font-size: 2rem;
+}
+
+.signature {
+  font-size: 1.5rem;
+  margin-top: 3rem;
+  color: #2d3436;
+}
+
+.family-name {
+  display: block;
+  font-size: 1.8rem;
+  color: #ff6b6b;
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+.floating-hearts {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.floating-hearts span {
+  position: absolute;
+  font-size: 2rem;
+  animation: float 6s ease-in-out infinite;
+}
+
+.floating-hearts span:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+.floating-hearts span:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+.floating-hearts span:nth-child(3) { bottom: 15%; left: 20%; animation-delay: 2s; }
+.floating-hearts span:nth-child(4) { top: 30%; right: 25%; animation-delay: 3s; }
+.floating-hearts span:nth-child(5) { bottom: 25%; right: 10%; animation-delay: 4s; }
+.floating-hearts span:nth-child(6) { top: 40%; left: 15%; animation-delay: 5s; }
+
+.birthday-footer {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+.footer-text {
+  font-size: 2.5rem;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  animation: pulse 2s infinite;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .message-card {
+    padding: 2rem;
+  }
+  
+  .message-title {
+    font-size: 2rem;
+  }
+  
+  .wishes-text {
+    font-size: 1.2rem;
+  }
+  
+  .footer-text {
+    font-size: 1.8rem;
+  }
+  
+  .blessings-container {
+    grid-template-columns: 1fr;
+  }
+}
